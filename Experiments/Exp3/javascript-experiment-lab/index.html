@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Student Record Explorer</h1>
+
+    <section class="stats" aria-label="Summary of all records">
+      <div class="card">
+        Total Students
+        <strong id="count">0</strong>
+      </div>
+
+      <div class="card">
+        Average Mark
+        <strong id="average">0</strong>
+      </div>
+
+      <div class="card">
+        Highest Mark
+        <strong id="highest">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Student</h2>
+
+      <form id="studentForm">
+        <label>Name
+          <input id="name" type="text" required
+                 placeholder="Student name">
+        </label>
+
+        <label>Subject
+          <input id="subject" type="text" required
+                 placeholder="Subject">
+        </label>
+
+        <label>Mark
+          <input id="mark" type="number"
+                 min="0" max="100" required>
+        </label>
+
+        <button type="submit">Add Student</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Student Records</h2>
+
+      <label>Search
+        <input id="search" type="search"
+               placeholder="Search name or subject">
+      </label>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Subject</th>
+              <th>Mark</th>
+              <th>Grade</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button id="exportBtn" type="button">
+          Export JSON
+        </button>
+
+        <button id="importBtn" type="button">
+          Import JSON
+        </button>
+
+        <button id="resetBtn" type="button" class="secondary">
+          Reset Samples
+        </button>
+
+        <input id="fileInput" type="file"
+               accept=".json,application/json" hidden>
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
